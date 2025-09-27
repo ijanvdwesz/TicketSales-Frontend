@@ -16,6 +16,10 @@ export default function TicketForm() {
 
   const paymentRef = useRef(null);
 
+  // ✅ Base URL (Render in prod, localhost in dev)
+  const API_BASE_URL =
+    process.env.REACT_APP_API_URL || "http://localhost:5000";
+
   useEffect(() => {
     setTotal(ticketPrice * quantity);
   }, [quantity, ticketPrice]);
@@ -25,12 +29,12 @@ export default function TicketForm() {
   const handleRealPayment = async () => {
     if (!formData || !isValid) return; // prevent submission if invalid
     try {
-      const res = await axios.post("http://localhost:5000/api/payment/initiate", {
+      const res = await axios.post(`${API_BASE_URL}/api/payment/initiate`, {
         ...formData,
         quantity,
         amount: total,
       });
-      window.location.href = res.data.url;
+      window.location.href = res.data.url; // redirect to PayFast or payment page
     } catch (err) {
       console.error(err);
       setConfirmation("⚠️ Real payment failed. Please try again.");
@@ -40,11 +44,11 @@ export default function TicketForm() {
   const handleMockPayment = async () => {
     if (!formData || !isValid) return; // prevent submission if invalid
     try {
-      const res = await axios.post("http://localhost:5000/api/payment/initiate", {
+      const res = await axios.post(`${API_BASE_URL}/api/payment/initiate`, {
         ...formData,
         quantity,
         amount: total,
-        mock: true,
+        mock: true, // tells backend this is a test
       });
       setConfirmation(
         `✅ Mock payment successful! Ticket Codes: ${res.data.tickets.join(", ")}`
