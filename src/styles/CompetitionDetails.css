@@ -1,0 +1,72 @@
+.competition-details {
+  position: relative; /* allows absolute button positioning */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #fdfdfd;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 30px auto;
+  max-width: 100%; /* make it full width */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.buy-ticket-button {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  padding: 12px 24px;
+  background: linear-gradient(45deg, #ff6b00, #ffd700);
+  color: #1c1c1c;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.buy-ticket-button:hover {
+  background: linear-gradient(45deg, #e55b00, #ffc107);
+  transform: scale(1.05);
+  box-shadow: 0 6px 14px rgba(255, 215, 0, 0.6);
+}
+
+
+.competition-image {
+  width: 100%;
+  max-height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.competition-text h3 {
+  font-size: 1.8rem;
+  margin-bottom: 12px;
+  color: #222;
+}
+
+.competition-text p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #444;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+@media (max-width: 600px) {
+  .competition-details {
+    padding: 15px;
+  }
+
+  .competition-text h3 {
+    font-size: 1.4rem;
+  }
+
+  .competition-text p {
+    font-size: 0.95rem;
+  }
+}
